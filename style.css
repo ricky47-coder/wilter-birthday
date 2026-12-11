@@ -1,0 +1,276 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 30px 15px;
+    font-family: Georgia, serif;
+    text-align: center;
+    color: #fff4e8;
+    background:
+        radial-gradient(circle at top, #713c65, transparent 55%),
+        linear-gradient(145deg, #170e25, #3b1736, #190e25);
+    overflow-x: hidden;
+}
+
+.birthday-container {
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 35px 25px;
+    border: 1px solid rgba(255, 215, 150, 0.35);
+    border-radius: 28px;
+    background: rgba(255,255,255,0.07);
+    box-shadow: 0 15px 60px rgba(0,0,0,0.35);
+    position: relative;
+    z-index: 2;
+    backdrop-filter: blur(10px);
+}
+
+.eyebrow {
+    color: #f5d18c;
+    letter-spacing: 4px;
+    font-size: 12px;
+}
+
+h1 {
+    color: #ffe0a8;
+    font-size: clamp(36px, 8vw, 58px);
+    line-height: 1.2;
+    margin: 20px 0;
+    text-shadow: 0 0 20px rgba(255,200,130,0.3);
+}
+
+.recipient {
+    color: #ffc5d9;
+    font-size: 19px;
+}
+
+.birthday-date {
+    display: inline-block;
+    margin: 15px;
+    padding: 10px 20px;
+    border: 1px solid #d6b36e;
+    border-radius: 25px;
+    color: #ffe0a8;
+    letter-spacing: 3px;
+}
+
+.cake {
+    font-size: 75px;
+    margin: 20px;
+    animation: cakeFloat 3s ease-in-out infinite;
+}
+
+@keyframes cakeFloat {
+    50% { transform: translateY(-10px); }
+}
+
+h2 {
+    color: #ffe0a8;
+}
+
+.intro {
+    color: #f5e6ec;
+    line-height: 1.9;
+    font-size: 16px;
+}
+
+.instruction {
+    color: #ffc5d9;
+    margin-top: 35px;
+    font-style: italic;
+}
+
+/* ENVELOPE */
+
+.envelope-button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    margin: 20px auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+}
+
+.envelope {
+    width: 180px;
+    height: 120px;
+    display: block;
+    position: relative;
+    background: #d9a0b9;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    animation: envelopeFloat 2.5s ease-in-out infinite;
+}
+
+@keyframes envelopeFloat {
+    50% { transform: translateY(-9px) rotate(2deg); }
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    background: #c77b9d;
+    clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+    z-index: 3;
+}
+
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+    background: #f0b5ca;
+    clip-path: polygon(0 0, 100% 0, 50% 55%);
+    transform-origin: top;
+    transition: transform 0.7s ease;
+    z-index: 4;
+}
+
+.letter-inside {
+    position: absolute;
+    font-size: 45px;
+    top: 25px;
+    left: 67px;
+    z-index: 2;
+}
+
+.envelope-seal {
+    position: absolute;
+    z-index: 5;
+    left: 50%;
+    top: 58%;
+    transform: translate(-50%, -50%);
+    font-size: 25px;
+}
+
+.envelope-button:hover .envelope {
+    filter: brightness(1.15);
+}
+
+.envelope-button.opened .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+.open-text {
+    color: #ffe0a8;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* LETTER */
+
+.letter {
+    display: none;
+    background: #fff5eb;
+    color: #563047;
+    padding: 30px 25px;
+    margin-top: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    text-align: left;
+    animation: letterAppear 0.8s ease;
+}
+
+.letter.show {
+    display: block;
+}
+
+@keyframes letterAppear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.letter-top {
+    text-align: center;
+    color: #b45b7d;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.letter h2,
+.letter h3 {
+    color: #a33d69;
+    text-align: center;
+}
+
+.letter p {
+    line-height: 1.9;
+    font-size: 16px;
+}
+
+.signature {
+    text-align: center;
+    font-style: italic;
+    color: #a33d69;
+}
+
+.close-button {
+    display: block;
+    margin: 25px auto 0;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 25px;
+    background: #a33d69;
+    color: white;
+    cursor: pointer;
+}
+
+footer {
+    margin-top: 45px;
+    color: #e7b9cb;
+    font-size: 13px;
+}
+
+#confetti {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+    overflow: hidden;
+}
+
+.confetti-piece {
+    position: absolute;
+    top: -20px;
+    animation: fall 3.5s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .birthday-container {
+        padding: 28px 17px;
+    }
+
+    .envelope {
+        width: 160px;
+        height: 108px;
+    }
+
+    .letter {
+        padding: 22px 17px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
